@@ -102,6 +102,17 @@ class DatabaseService {
     return map;
   }
 
+  /// 获取某年的总额
+  Future<double> getYearTotal(int year) async {
+    final db = await database;
+    final result = await db.rawQuery('''
+      SELECT COALESCE(SUM(final_amount), 0) as total
+      FROM work_records
+      WHERE date LIKE ?
+    ''', ['$year-%']);
+    return (result.first['total'] as num).toDouble();
+  }
+
   /// 获取某个月的总额
   Future<double> getMonthTotal(int year, int month) async {
     final db = await database;

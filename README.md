@@ -1,16 +1,46 @@
-# jizhang_app
+# 记账
 
-A new Flutter project.
+一个轻量级 Android 记账 App，专为计件物流工作设计。
 
-## Getting Started
+## 功能
 
-This project is a starting point for a Flutter application.
+- **月度统计**：主界面显示本月总收入，与上月自动对比（涨/跌）
+- **年度总结**：显示今年总收入及与去年的对比
+- **每日柱状图**：直观展示每天的收入差距，触摸查看详情
+- **两种输入模式**：
+  - 直接输入金额
+  - 输入单价 × 数量自动计算总金额
+- **历史记录**：按月分组，支持编辑和删除
+- **统计页**：可翻看任意月份的每日收入分布
+- **数据本地存储**：SQLite 数据库保存在手机 `文档/记账App数据/` 文件夹，覆盖安装不丢失
 
-A few resources to get you started if this is your first Flutter project:
+## 使用说明
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+1. 下载 APK 安装到安卓手机
+2. 打开即用，**无需登录注册**
+3. 点击右下角 **+** 添加工作收入记录
+4. 主界面自动汇总本月收入并对比上月
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## 技术栈
+
+- **框架**：Flutter 3.24.3（Dart）
+- **本地数据库**：SQLite（sqflite）
+- **图表**：fl_chart
+- **最低安卓版本**：Android 5.0（API 21）
+
+## 开发
+
+```bash
+# 获取依赖
+flutter pub get
+
+# 运行调试
+flutter run
+
+# 构建 release APK
+flutter build apk --release
+```
+
+## 版本更新
+
+覆盖安装 APK 即可更新，数据自动保留。

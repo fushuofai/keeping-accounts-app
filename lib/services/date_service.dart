@@ -40,6 +40,19 @@ class DateService {
     return '$year年${month}月';
   }
 
+  /// 获取年份的中文显示
+  static String yearLabel(int year) {
+    return '${year}年';
+  }
+
+  /// 简洁金额显示：万以上显示 X.XX 万
+  static String formatAmountShort(double amount) {
+    if (amount >= 10000) {
+      return '¥${(amount / 10000).toStringAsFixed(2)}万';
+    }
+    return formatAmount(amount);
+  }
+
   /// 获取某个月的天数
   static int daysInMonth(int year, int month) {
     return DateTime(year, month + 1, 0).day;
